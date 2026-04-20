@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FBF8F3;
+  --warm-white: #FFFDF9;
+  --ink: #1A1410;
+  --ink-light: #3D3530;
+  --amber: #F59E0B;
+  --amber-dark: #D97706;
+  --border: rgba(26,20,16,0.1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Bricolage Grotesque', Georgia, serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.marquee-inner { animation: marquee 20s linear infinite; display: flex; white-space: nowrap; }
+
+.workflow-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.workflow-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,20,16,0.12); }
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--ink);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 14px 28px;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 14px 28px;
+  border: 2px solid var(--ink);
+  transition: background 0.15s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.btn-secondary:hover { background: rgba(26,20,16,0.05); }
+
+.prompt-block {
+  background: #1A1410;
+  color: #F0EBE3;
+  border-radius: 16px;
+  padding: 28px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  position: relative;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.niche-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Cabinet Grotesk', sans-serif;
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background: var(--amber);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.admin-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  color: rgba(255,255,255,0.7);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.admin-sidebar-item:hover, .admin-sidebar-item.active {
+  background: rgba(245,158,11,0.15);
+  color: #F59E0B;
+}
+
+.drag-zone {
+  border: 2px dashed rgba(245,158,11,0.4);
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drag-zone:hover { border-color: #F59E0B; background: rgba(245,158,11,0.05); }
