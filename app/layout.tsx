@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";  // ✅ Import
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,7 +8,6 @@ export const metadata: Metadata = {
   keywords: ["free AI workflows", "ChatGPT prompts", "AI productivity", "free prompts"],
   authors: [{ name: "FreeUp AI" }],
   robots: "index, follow",
-  // ✅ Ye line hata do taake Next.js automatic detection use kare
 };
 
 export default function RootLayout({
@@ -17,6 +17,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        {/* ✅ Direct Social Bar Script */}
+        <Script 
+          id="adsterra-socialbar" 
+          src="https://pl29284207.profitablecpmratenetwork.com/44/92/f1/4492f1234aca602f883a7c35a8aaf022.js"
+          strategy="afterInteractive"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
